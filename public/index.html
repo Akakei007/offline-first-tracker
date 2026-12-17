@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Offline-first трекер задач с IndexedDB и очередью синхронизации.">
+  <title>TaskFlow — офлайн-трекер</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">T</span><span>TaskFlow</span></a>
+    <div class="header-info">
+      <span id="network-status" class="pill">Проверяем сеть…</span>
+      <span class="queue-label">В очереди: <strong id="queue-count">0</strong></span>
+      <button id="sync-button" class="button button-small button-secondary">Синхронизировать сейчас</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">OFFLINE-FIRST WORKSPACE</p>
+      <h1>Ваши задачи.<br><span>Даже без интернета.</span></h1>
+      <p>Создавайте и изменяйте задачи офлайн. TaskFlow сохранит изменения на устройстве и отправит их на сервер, когда сеть восстановится.</p>
+    </section>
+
+    <section class="panel composer">
+      <div>
+        <p class="eyebrow">NEW TASK</p>
+        <h2>Добавить задачу</h2>
+      </div>
+      <form id="task-form">
+        <label class="sr-only" for="task-title">Название задачи</label>
+        <input id="task-title" name="title" type="text" maxlength="140" placeholder="Например, проверить оборудование" required>
+        <label class="sr-only" for="task-priority">Приоритет</label>
+        <select id="task-priority" name="priority">
+          <option value="normal">Обычный приоритет</option>
+          <option value="high">Высокий приоритет</option>
+          <option value="low">Низкий приоритет</option>
+        </select>
+        <button class="button" type="submit">Добавить задачу</button>
+      </form>
+    </section>
+
+    <section class="tasks-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR WORK</p><h2>Список задач</h2></div>
+        <span id="task-summary" class="muted">Загружаем локальные данные…</span>
+      </div>
+      <div id="task-list" class="task-list" aria-live="polite">
+        <div class="empty-state">Загружаем задачи из IndexedDB…</div>
+      </div>
+    </section>
+
+    <section class="panel log-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">OUTBOX / EVENTS</p><h2>Журнал синхронизации</h2></div>
+        <button id="clear-log" class="text-button" type="button">Очистить журнал</button>
+      </div>
+      <ol id="sync-log" class="log-list"><li>Приложение запускается…</li></ol>
+    </section>
+  </main>
+
+  <footer class="footer">TaskFlow · Практическая работа №4.7 · IndexedDB + Outbox</footer>
+</body>
+</html>
